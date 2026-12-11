@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url app|add:':list' %}">← Back to {{ kind|lower }} items</a>
+
+<article class="card detail">
+  {% if item.image %}
+    <img class="photo" src="{{ item.image.url }}" alt="{{ item.name }}">
+  {% endif %}
+  <p class="tag">{{ kind }} · {{ item.category }}</p>
+  <h1>{{ item.name }}</h1>
+  <p><strong>Location:</strong> {{ item.location }}</p>
+  <p><strong>Date:</strong> {{ item.date }}</p>
+  <p>{{ item.description|linebreaksbr }}</p>
+  <p><strong>Contact:</strong> {{ item.contact }}</p>
+
+  <div class="actions">
+    <a class="btn" href="{% url app|add:':edit' item.pk %}">Edit</a>
+    <a class="btn danger" href="{% url app|add:':delete' item.pk %}">Delete</a>
+  </div>
+</article>
+
+<h2>Possible matches</h2>
+<p>Same category and similar name. Verify ownership before returning an item.</p>
+<div class="grid">
+  {% for match in matches %}
+    <article class="card">
+      <h3>{{ match.name }}</h3>
+      <p>{{ match.location }} · {{ match.date }}</p>
+      <a href="{% url other|add:':detail' match.pk %}">View possible match →</a>
+    </article>
+  {% empty %}
+    <p>No matching items found yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

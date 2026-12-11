@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card form"><h1>Delete {{ item.name }}?</h1><p>This action removes the post permanently.</p><form method="post">{% csrf_token %}<button class="btn danger" type="submit">Confirm delete</button> <a href="{% url app|add:':detail' item.pk %}">Cancel</a></form></section>{% endblock %}

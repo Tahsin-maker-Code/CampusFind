@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card form"><h1>{{ title }}</h1><p>Use a contact email you agree to share publicly. Do not upload sensitive personal information.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Save item</button></form></section>{% endblock %}
